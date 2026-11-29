@@ -342,7 +342,7 @@ def build_index():
     g = json.load(open("werkzeuge/grund.json")); P = g["pts"]
     desc = f"Feldwebel Wilhelm Luchmann im Deutschen Krieg 1866 und im Deutsch-Französischen Krieg 1870/71: Übersicht, zwei Karten mit {len(STEPS)} Stationen und der Abgleich mit der Regimentsgeschichte von 1875."
     h = head("index.html", "Feldwebel Luchmann 1866 und 1870/71", desc, INDEXSTYLE + OVSTYLE, breit=True)
-    h += "  <header>\n" + brand() + nav("index.html") + "  </header>\n"
+    h += "  <header>\n" + KOPFBILD + brand() + nav("index.html") + "  </header>\n"
     h += """
   <section class="intro intro-ov" id="intro" aria-labelledby="woH">
     <h2 id="woH">Worum geht es?</h2>
@@ -405,7 +405,17 @@ def build_index():
     h += f'  <p class="qnav"><a class="qbtn" href="quellen-karte.html">Quellen</a></p>\n</div>\n<script>\n/* frühere Verweise auf index.html#sN führen auf die passende Karte */\n(function () {{ var m = /^#s(\\d+)$/.exec(location.hash); if (!m) return; var n = +m[1]; location.replace(n <= {n66} ? "karte-1866.html#s" + n : "karte-1870.html#s" + (n - {n66})); }})();\n</script>\n<script src="site.js" defer></script>\n' + FOOT
     schreib("index.html", h)
 
+# Kopfbild der Übersicht: KI-generiertes Symbolbild (von Jan geliefert, 29.11.2026), Muster der Kriegsseiten.
+KOPFBILD = """    <figure class="kopfbild"><div class="kopfbild-rahmen"><img src="bilder/titelbild.jpg" alt="KI-generierte Illustration: preußischer Grenadier mit Gewehr und Tornister, im Hintergrund eine Marschkolonne; links ein Wegschild „Grenadier-Regiment Nr. 12, 3. Bataillon“" width="1293" height="1216" style="object-position:50% 14%"><span class="ki">KI-Bild</span></div>
+      <figcaption>KI-generierte Illustration, kein historisches Foto und kein Bild Luchmanns. Regiment Nr. 12 und III. Bataillon passen zu seiner Einheit (9. Kompanie); Schild, Uniform und Ausrüstung hat die KI erzeugt, sie sind in Einzelheiten nicht historisch genau.</figcaption></figure>
+"""
+
 OVSTYLE = """
+.kopfbild { margin: 0 0 6px }
+.kopfbild-rahmen { position: relative; height: clamp(190px, 28vw, 340px); overflow: hidden; background: #24221D; border-bottom: 4px solid var(--red) }
+.kopfbild img { display: block; width: 100%; height: 100%; object-fit: cover }
+.kopfbild .ki { position: absolute; top: 10px; right: 10px; padding: 3px 6px 2px; background: rgba(20,18,15,.82); color: #fff; font: 600 11px/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; border-radius: 3px }
+.kopfbild figcaption { margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--muted) }
 .intro-ov { display: grid; gap: 8px }
 .intro-ov h2 { margin: 0; font: 700 22px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em }
 .intro-ov p { margin: 0 }
