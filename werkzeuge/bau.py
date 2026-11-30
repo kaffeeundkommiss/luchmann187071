@@ -102,6 +102,7 @@ def head(fn, title, desc, style, breit=False):
 FOOT = """<footer class="kk-fuss"><div class="kk-in">
   <p><a href="https://kaffeeundkommiss.github.io/">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung. Fehler gefunden? <a href="https://kaffeeundkommiss.github.io/kontakt/">Bitte mit Quelle melden</a>. <a href="https://kaffeeundkommiss.github.io/kontakt/#impressum">Impressum</a> · <a href="https://kaffeeundkommiss.github.io/kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
+<script src="link-teilen.js?v=1" defer></script>
 </body>
 </html>
 """
@@ -167,7 +168,7 @@ CONTROLS_PANEL_VORLAGE = """    <section class="controls" aria-label="Zeitleiste
 
     <section class="panel" id="panel" aria-label="Ausgewählter Schritt" aria-live="polite">
       <div class="count"><span id="pCount"></span><span id="pFront"></span></div>
-      <h2 id="pName"></h2>
+      <h2 id="pName" data-lt="schritt"></h2>
       <div class="sub" id="pSub"></div>
       <div class="dates" id="pDates"></div>
       <blockquote class="zitat" id="pQuote"></blockquote>
@@ -224,7 +225,7 @@ def build_data(camp):
     inside = lambda p: -8 <= p[0] <= W + 8 and -8 <= p[1] <= H + 8
     route = [k for s in steps_c for k in s["moves"]]
     off = [k for k in route if not inside(g["pts"][k])]
-    names = {k: NAMES[k] for k in set(route) | set(k for s in steps_c for k in s.get("via", []))}
+    names = {k: NAMES[k] for k in sorted(set(route) | set(k for s in steps_c for k in s.get("via", [])))}
     if off:
         # Orte außerhalb des Ausschnitts (1870: Sorau, Berlin, Braunschweig) laufen in einem Randpunkt zusammen
         j = max(route.index(k) for k in off)
