@@ -359,6 +359,7 @@ ol.srclist a { color: var(--ink) } ol.srclist li:target { background: var(--red-
 .fz-go { font: 600 14px/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px }
 </style>
 <link rel="stylesheet" href="bereich.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-luchmann){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-luchmann),::view-transition-new(kachel-luchmann){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body>
 <div class="kk-leiste"><div class="kk-in">
@@ -371,7 +372,7 @@ ol.srclist a { color: var(--ink) } ol.srclist li:target { background: var(--red-
 </div></div>
 <main class="wrap" id="inhalt">
   <header>
-    <figure class="kopfbild"><div class="kopfbild-rahmen"><img src="bilder/titelbild.jpg" alt="KI-generierte Illustration: preußischer Grenadier mit Gewehr und Tornister, im Hintergrund eine Marschkolonne; links ein Wegschild „Grenadier-Regiment Nr. 12, 3. Bataillon“" width="1293" height="1216" style="object-position:50% 14%"><span class="ki">KI-Bild</span></div>
+    <figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-luchmann"><img src="bilder/titelbild.jpg" alt="KI-generierte Illustration: preußischer Grenadier mit Gewehr und Tornister, im Hintergrund eine Marschkolonne; links ein Wegschild „Grenadier-Regiment Nr. 12, 3. Bataillon“" width="1293" height="1216" style="object-position:50% 14%"><span class="ki">KI-Bild</span></div>
       <figcaption>KI-generierte Illustration, kein historisches Foto und kein Bild Luchmanns. Regiment Nr. 12 und III. Bataillon passen zu seiner Einheit (9. Kompanie); Schild, Uniform und Ausrüstung hat die KI erzeugt, sie sind in Einzelheiten nicht historisch genau.</figcaption></figure>
     <div class="brand">
       <div class="brand-text">
