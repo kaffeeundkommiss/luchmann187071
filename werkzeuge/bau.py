@@ -144,7 +144,7 @@ STATUS_LEGEND = """  <section class="sect" aria-labelledby="stH">
       <li><span class="b wid">abweichend</span>Datum, Ort oder Zahl weichen ab</li>
       <li><span class="b self">nur Tagebuch</span>nicht geprüft oder in keiner Quelle gefunden</li>
     </ul>
-    <p class="note">Das Tagebuch ist ein Selbstzeugnis, Jahre nach den Ereignissen niedergeschrieben. Die Regimentsgeschichte von 1875 ist unabhängig davon entstanden, stützt sich aber auf Meldungen aus dem Regiment, zu denen auch Luchmanns gehört haben können. Schlachtdaten sind zusätzlich mit Wikipedia abgeglichen.</p>
+    <p class="note">Das Tagebuch ist ein Selbstzeugnis, Jahre nach den Ereignissen niedergeschrieben. Die Regimentsgeschichte von 1875 ist unabhängig davon entstanden, stützt sich aber auf Meldungen aus dem Regiment, zu denen auch Luchmanns gehört haben können. Schlachtdaten sind zusätzlich mit LeMO (Deutsches Historisches Museum), Britannica, Quelleneditionen und französischen Archiven belegt; Wikipedia dient nur zum Abgleich.</p>
   </section>
 """
 
@@ -264,7 +264,7 @@ def build_data(camp):
     return g
 
 def short_src(k):
-    return {"tb": "Tagebuch Luchmann", "rg": "Mueller 1875, Regimentsgeschichte", "gw": "GenWiki", "wp-reg": "Wikipedia: Gren.-Rgt. 12"}.get(k, SRC[k][0].split(" (")[0].replace("Wikipedia (de): ", "Wikipedia: ").rstrip("."))
+    return {"tb": "Tagebuch Luchmann", "rg": "Mueller 1875, Regimentsgeschichte", "gw": "GenWiki", "wp-reg": "Wikipedia: Gren.-Rgt. 12", "how-gitschin": "Rickard, historyofwar.org", "lemo-dk": "LeMO: Deutscher Krieg 1866", "ghdi-nik": "GHDI: Vorfrieden Nikolsburg", "lemo-1870": "LeMO: Krieg 1870/71", "brit-fgw": "Britannica: Franco-German War", "uds-spichern": "Wittenbrock: Schlachtfeld Spichern", "ad45": "Archives du Loiret", "ad72": "Archives de la Sarthe"}.get(k, SRC[k][0].split(" (")[0].replace("Wikipedia (de): ", "Wikipedia: ").rstrip("."))
 
 SO_LIEST = """<p class="how"><b>So liest du die Karte:</b> „Abspielen“ startet den Ablauf, „Weiter“ und „Zurück“ gehen Schritt für Schritt. Die rote Linie zeigt Luchmanns Weg, gestrichelt sind Bahnfahrten und unsichere Wege. ✕ markiert eine Verwundung, ◆ ein anderes Ereignis. Beim Heranzoomen erscheinen Dörfer in heutiger Schreibweise, braune Linien sind Höhenlinien. Grenzen sind heutige, die Landesnamen historisch, beides schematisch. Gepunktet unterstrichene Begriffe lassen sich antippen; alle stehen im <a href="glossar.html">Glossar</a>.</p>"""
 MAP_SOURCES = "Grundkarte: Natural Earth (gemeinfrei), heutige Grenzen. Höhenlinien: Terrain Tiles (AWS Open Data, u. a. SRTM), geglättet. Dörfer: GeoNames über cities.json (CC BY 4.0), Auswahl nahe am Weg."
@@ -330,7 +330,7 @@ def build_map(camp):
     <p class="more">Alle geprüften Angaben in einer Übersicht, mit Fundstellen und Abweichungen: <a href="abgleich.html#{'f1866' if camp == '1866' else 'f1870'}">Seite „Abgleich“ öffnen</a></p>
   </section>
 
-  <p class="sources">Datengrundlage: Luchmanns Tagebuch in der Abschrift von 1994 und die Regimentsgeschichte von Hugo von Mueller (1875), dazu Wikipedia für Schlachtdaten. Die Orte sind nach ihrer heutigen Lage eingetragen und auf etwa 1–2 km genau; Wege zwischen den Stationen sind gerade Linien und damit schematisch. {MAP_SOURCES}</p>
+  <p class="sources">Datengrundlage: Luchmanns Tagebuch in der Abschrift von 1994 und die Regimentsgeschichte von Hugo von Mueller (1875), dazu LeMO, Britannica, Quelleneditionen und französische Archive für Schlachtdaten (Wikipedia nur zum Abgleich). Die Orte sind nach ihrer heutigen Lage eingetragen und auf etwa 1–2 km genau; Wege zwischen den Stationen sind gerade Linien und damit schematisch. {MAP_SOURCES}</p>
 """
     h += f'  <p class="qnav"><a class="qbtn" href="quellen-karte.html">Quellen</a></p>\n</div>\n<script src="karte-daten-{camp}.js"></script>\n<script src="karte.js"></script>\n<script src="site.js" defer></script>\n' + FOOT
     schreib(I["file"], h)
@@ -450,7 +450,7 @@ def build_abgleich():
     h = head("abgleich.html", "Abgleich: Tagebuch und Regimentsgeschichte", desc, SUBSTYLE)
     n = {k: sum(1 for s in STEPS if s["bel"] == k) for k in BADGE}
     h += "  <header>\n" + brand() + nav("abgleich.html") + evhead("Quellenkritik", "Tagebuch und Regimentsgeschichte",
-        "Für jede Station der Karte ist geprüft, ob die Regimentsgeschichte von 1875 und, bei Schlachtdaten, Wikipedia das Tagebuch bestätigen. Luchmanns Erinnerung ist bei Orten und Abläufen meist genau, bei Daten und Zahlen oft nicht.") + "  </header>\n"
+        "Für jede Station der Karte ist geprüft, ob die Regimentsgeschichte von 1875 und, bei Schlachtdaten, eine zweite unabhängige Quelle das Tagebuch bestätigen. Luchmanns Erinnerung ist bei Orten und Abläufen meist genau, bei Daten und Zahlen oft nicht.") + "  </header>\n"
     h += f"""  <section class="sect" aria-label="Zahlen">
     <div class="stats">
       <div class="stat"><div class="num">{len(STEPS)}</div><div class="lbl">Stationen geprüft</div></div>
@@ -622,7 +622,7 @@ def build_quellen(fn, page, title, keys, figs=()):
     h = head(fn, f"Quellen: {title}", desc, SUBSTYLE)
     h += "  <header>\n" + brand() + nav(page, "true") + evhead("Quellen", f"Quellen: {title}",
         f'Quellenverzeichnis zur Seite „{title}“. Die Nummern entsprechen den Verweisen auf der Seite. <a href="{page}">Zurück zur Seite</a>') + "  </header>\n"
-    h += '  <section class="sect" aria-label="Quellenverzeichnis">\n    <p class="hint">Alle Quellen am 14.11.2026 eingesehen. Die Regimentsgeschichte wurde im Volltext nach jeder Station und jedem Namen durchsucht; die Belegmatrix mit den Originalpassagen liegt im Projektordner (luchmann/belegmatrix.md).</p>\n    <ol class="srcs">\n'
+    h += '  <section class="sect" aria-label="Quellenverzeichnis">\n    <p class="hint">Alle Quellen am 14.11.2026 eingesehen' + (', Q16 bis Q23 am 22.12.2026' if 'ad72' in keys else '') + '. Die Regimentsgeschichte wurde im Volltext nach jeder Station und jedem Namen durchsucht; die Belegmatrix mit den Originalpassagen liegt im Projektordner (luchmann/belegmatrix.md).</p>\n    <ol class="srcs">\n'
     for k in keys:
         t, u, dep = SRC[k]
         link = f' <a href="{u}">{E(re.sub(r"^https?://", "", u).split("/")[0]) if u.startswith("http") else "Seite „Tagebuch“"}</a>'
@@ -652,8 +652,8 @@ def build_sitejs():
 
 if __name__ == "__main__":
     build_map("1866"); build_map("1870"); build_index(); build_abgleich(); build_personen(); build_tagebuch(); build_glossar(); build_sitejs()
-    build_quellen("quellen-karte.html", "index.html", "Übersicht und Karten", ["tb", "rg", "gw", "wp-reg", "wp-gitschin", "wp-kg", "wp-dk", "wp-dfk", "wp-spichern", "wp-mlt", "wp-grav", "wp-metz", "wp-beaune", "wp-orleans", "wp-lemans"])
-    build_quellen("quellen-abgleich.html", "abgleich.html", "Abgleich", ["tb", "rg", "gw", "wp-reg", "wp-gitschin", "wp-kg", "wp-dk", "wp-dfk", "wp-spichern", "wp-mlt", "wp-grav", "wp-metz", "wp-beaune", "wp-orleans", "wp-lemans"])
+    build_quellen("quellen-karte.html", "index.html", "Übersicht und Karten", ["tb", "rg", "gw", "wp-reg", "wp-gitschin", "wp-kg", "wp-dk", "wp-dfk", "wp-spichern", "wp-mlt", "wp-grav", "wp-metz", "wp-beaune", "wp-orleans", "wp-lemans", "how-gitschin", "lemo-dk", "ghdi-nik", "lemo-1870", "brit-fgw", "uds-spichern", "ad45", "ad72"])
+    build_quellen("quellen-abgleich.html", "abgleich.html", "Abgleich", ["tb", "rg", "gw", "wp-reg", "wp-gitschin", "wp-kg", "wp-dk", "wp-dfk", "wp-spichern", "wp-mlt", "wp-grav", "wp-metz", "wp-beaune", "wp-orleans", "wp-lemans", "how-gitschin", "lemo-dk", "ghdi-nik", "lemo-1870", "brit-fgw", "uds-spichern", "ad45", "ad72"])
     build_quellen("quellen-personen.html", "personen.html", "Personen", ["tb", "rg"], [FIG[1]])
     build_quellen("quellen-tagebuch.html", "tagebuch.html", "Tagebuch", ["tb", "rg"], FIG)
     build_quellen("quellen-glossar.html", "glossar.html", "Glossar", ["tb", "rg"])
