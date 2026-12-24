@@ -63,7 +63,7 @@ def head(fn, title, desc, style, breit=False):
 <html lang="de" class="kk-b-gesch{' kk-breit' if breit else ''}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://kaffeeundkommiss.github.io; script-src 'self' https://kaffeeundkommiss.github.io 'unsafe-inline'; style-src 'self' https://kaffeeundkommiss.github.io 'unsafe-inline'; img-src 'self' https://kaffeeundkommiss.github.io data: blob:; font-src 'self' https://kaffeeundkommiss.github.io data:; connect-src 'self' https://kaffeeundkommiss.github.io https://api.dawum.de; media-src 'self' https://kaffeeundkommiss.github.io blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://kaffeeundkommiss.github.io; script-src 'self' https://kaffeeundkommiss.github.io 'unsafe-inline'; style-src 'self' https://kaffeeundkommiss.github.io 'unsafe-inline'; img-src 'self' https://kaffeeundkommiss.github.io https://kaffeeundkommiss.goatcounter.com data: blob:; font-src 'self' https://kaffeeundkommiss.github.io data:; connect-src 'self' https://kaffeeundkommiss.github.io https://api.dawum.de https://kaffeeundkommiss.goatcounter.com; media-src 'self' https://kaffeeundkommiss.github.io blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{BASE}{'' if fn == 'index.html' else fn}">
