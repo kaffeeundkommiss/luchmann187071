@@ -244,7 +244,7 @@ button.primary { background: var(--red); border-color: var(--red); color: #fff; 
 .ruler .prog { position: absolute; left: 0; top: 22px; height: 2px; background: var(--red) }
 .ruler .playhead { position: absolute; top: 10px; width: 4px; height: 26px; margin-left: -2px; background: var(--red); border-radius: 1px; pointer-events: none; box-shadow: 0 0 0 2px var(--panel) }
 .nowdate { font: 500 13px var(--f-mono); color: var(--red); font-variant-numeric: tabular-nums; min-width: 9.5ch }
-.ruler .tick { position: absolute; top: 14px; width: 8px; height: 18px; margin-left: -4px; padding: 0; border: 0; background: none; cursor: pointer }
+.ruler .tick { position: absolute; top: 14px; width: 8px; height: 18px; margin-left: -4px; padding: 0; border: 0; background: none; pointer-events: none }
 .ruler .tick::after { content: ""; position: absolute; left: 2px; top: 4px; width: 4px; height: 10px; background: var(--muted); border-radius: 1px }
 .ruler .tick.visited::after { background: var(--red) }
 .ruler .month { position: absolute; top: 34px; font: 500 11px var(--f-mono); color: var(--muted); transform: translateX(-50%); white-space: nowrap }
@@ -466,7 +466,7 @@ ol.srclist a { color: var(--ink) } ol.srclist li:target { background: var(--red-
   <p class="qnav"><a class="qbtn" href="quellen-karte.html">Quellen</a></p>
 </main>
 <script src="karte-daten-1870.js"></script>
-<script src="karte.js"></script>
+<script src="karte.js?v=2"></script>
 <script src="site.js" defer></script>
 <footer class="kk-fuss"><div class="kk-in">
   <p><a href="https://kaffeeundkommiss.github.io/">Kaffee und Kommiss</a>: Politik, Sicherheitspolitik und Geschichte mit Quellen. Private, nichtkommerzielle Zusammenstellung, mit KI erstellt (<a href="https://kaffeeundkommiss.github.io/ueber/">Über diese Seite</a>). Fehler gefunden? <a href="https://kaffeeundkommiss.github.io/kontakt/">Bitte mit Quelle melden</a>. <a href="https://kaffeeundkommiss.github.io/kontakt/#impressum">Impressum</a> · <a href="https://kaffeeundkommiss.github.io/kontakt/#datenschutz">Datenschutz</a></p>

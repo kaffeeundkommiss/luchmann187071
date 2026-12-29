@@ -212,10 +212,19 @@ function go(i, dur = 1100) {
 const t0 = T[0], t1 = T[N - 1];
 const pos = i => 0.45 * i / (N - 1) + 0.55 * (T[i] - t0) / (t1 - t0);
 const ticks = S.map((st, i) => {
-  const b = document.createElement("button"); b.type = "button"; b.className = "tick"; b.style.left = pos(i) * 100 + "%";
-  b.title = `${st.dl}: ${st.title}`; b.setAttribute("aria-label", `Schritt ${i + 1}: ${st.title}, ${st.dl}`);
-  b.addEventListener("click", () => { setPlaying(false); go(i); }); $("ruler").appendChild(b); return b;
+  const b = document.createElement("span"); b.className = "tick"; b.setAttribute("aria-hidden", "true"); b.style.left = pos(i) * 100 + "%";
+  b.title = `${st.dl}: ${st.title}`;
+  $("ruler").appendChild(b); return b;
 });
+// Phase 4.3: Die ganze Zeitleiste ist die Trefferfläche (Fingertipp springt zum nächstgelegenen Schritt);
+// die Striche sind nur Markierung. Tastatur: Schaltflächen Zurück/Weiter.
+$("ruler").style.cursor = "pointer";
+$("ruler").addEventListener("click", e => {
+  const r = $("ruler").getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 100;
+  let best = 0, bd = Infinity; ticks.forEach((b, j) => { const d = Math.abs(parseFloat(b.style.left) - x); if (d < bd) { bd = d; best = j; } });
+  setPlaying(false); go(best);
+});
+
 const years = {}; S.forEach((st, i) => { const y = st.date.slice(0, 4); if (!(y in years)) years[y] = i; });
 let lastY = -1;
 for (const [y, i] of Object.entries(years)) { if (pos(i) - lastY < 0.07) continue; lastY = pos(i); const m = document.createElement("span"); m.className = "month y"; m.style.left = pos(i) * 100 + "%"; m.textContent = y; $("ruler").appendChild(m); }
