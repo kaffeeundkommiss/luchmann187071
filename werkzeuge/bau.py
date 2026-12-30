@@ -69,7 +69,7 @@ def head(fn, title, desc, style, breit=False):
 <link rel="canonical" href="{BASE}{'' if fn == 'index.html' else fn}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<meta property="og:site_name" content="Geschichte">
+<meta property="og:site_name" content="Kaffee und Kommiss">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{BASE}{'' if fn == 'index.html' else fn}">
@@ -448,7 +448,7 @@ OVSTYLE = """
 # ---------- Abgleich ----------
 def build_abgleich():
     desc = "Luchmanns Tagebuch Schritt für Schritt mit der Regimentsgeschichte von 1875 abgeglichen: bestätigte Angaben, Abweichungen bei Daten und Zahlen, Stellen ohne Beleg."
-    h = head("abgleich.html", "Abgleich: Tagebuch und Regimentsgeschichte", desc, SUBSTYLE)
+    h = head("abgleich.html", "Abgleich: Luchmanns Tagebuch und die Regimentsgeschichte", desc, SUBSTYLE)
     n = {k: sum(1 for s in STEPS if s["bel"] == k) for k in BADGE}
     h += "  <header>\n" + brand() + nav("abgleich.html") + evhead("Quellenkritik", "Tagebuch und Regimentsgeschichte",
         "Für jede Station der Karte ist geprüft, ob die Regimentsgeschichte von 1875 und, bei Schlachtdaten, eine zweite unabhängige Quelle das Tagebuch bestätigen. Luchmanns Erinnerung ist bei Orten und Abläufen meist genau, bei Daten und Zahlen oft nicht.") + "  </header>\n"
